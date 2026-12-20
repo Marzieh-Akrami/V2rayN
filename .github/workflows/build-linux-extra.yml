@@ -162,17 +162,15 @@ jobs:
       with: { name: release-rpm-extra, path: "dist/rpm-extra/**/*.rpm", if-no-files-found: error }
 
   release-deb:
-    name: sign and upload deb riscv64 loong64
+    name: upload deb riscv64 loong64
     if: inputs.release_tag != ''
     needs: deb
     uses: ./.github/workflows/upload-sign.yml
     with: { release_tag: "${{ inputs.release_tag }}", artifact_name: release-deb-extra, file_pattern: "*.deb" }
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }
 
   release-rpm:
-    name: sign and upload rpm riscv64 loong64
+    name: upload rpm riscv64 loong64
     if: inputs.release_tag != ''
     needs: rpm
     uses: ./.github/workflows/upload-sign.yml
     with: { release_tag: "${{ inputs.release_tag }}", artifact_name: release-rpm-extra, file_pattern: "*.rpm" }
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }

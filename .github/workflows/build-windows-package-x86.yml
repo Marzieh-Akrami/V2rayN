@@ -106,7 +106,7 @@ jobs:
           compression-level: 0
 
   release:
-    name: sign and upload windows x86 ${{ matrix.flavor }}
+    name: upload windows x86 ${{ matrix.flavor }}
     if: inputs.release_tag != ''
     needs: build
     strategy:
@@ -118,5 +118,3 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: release-windows-installers-x86
       file_pattern: "v2rayN-windows-86${{ matrix.flavor == 'desktop' && '-desktop' || '' }}.exe"
-    secrets:
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}

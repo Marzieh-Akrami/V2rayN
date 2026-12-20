@@ -6,9 +6,6 @@ on:
       release_tag:
         required: true
         type: string
-    secrets:
-      GPG_PRIVATE_KEY:
-        required: false
   workflow_dispatch:
     inputs:
       release_tag:
@@ -29,8 +26,8 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
 
   release-web-packages:
-    name: sign and upload Web API packages
-    # Upload through the shared signing flow, exactly like the desktop packages.
+    name: upload Web API packages
+    # Upload through the shared release upload flow, exactly like the desktop packages.
     if: inputs.release_tag != ''
     needs: build
     uses: ./.github/workflows/upload-sign.yml
@@ -38,10 +35,9 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: WebAPI-release-packages
       file_pattern: 'v2rayN-*-WebAPI*.zip'
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }
 
   release-web-manifest:
-    name: sign and upload Web update manifest
+    name: upload Web update manifest
     if: inputs.release_tag != ''
     # Advertise the update only after its packages and manifest have been uploaded.
     needs: [build, release-web-packages]
@@ -50,4 +46,3 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: WebAPI-release-manifest
       file_pattern: 'WebAPI-update.json'
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }

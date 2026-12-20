@@ -113,7 +113,7 @@ jobs:
           compression-level: 0
 
   release:
-    name: sign and upload windows ${{ matrix.arch }} ${{ matrix.flavor }}
+    name: upload windows ${{ matrix.arch }} ${{ matrix.flavor }}
     if: inputs.release_tag != ''
     needs: build
     strategy:
@@ -126,5 +126,3 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: release-windows-installers-${{ matrix.arch }}
       file_pattern: "v2rayN-windows-${{ matrix.arch == 'x64' && '64' || 'arm64' }}${{ matrix.flavor == 'desktop' && '-desktop' || '' }}.exe"
-    secrets:
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}

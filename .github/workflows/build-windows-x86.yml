@@ -231,7 +231,7 @@ jobs:
           if-no-files-found: error
 
   release-x86:
-    name: sign and upload windows x86
+    name: upload windows x86
     if: inputs.release_tag != ''
     needs: package-x86
     strategy:
@@ -243,5 +243,3 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: release-windows-x86-${{ matrix.flavor }}
       file_pattern: '*.zip'
-    secrets:
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}

@@ -443,7 +443,7 @@ jobs:
           if-no-files-found: error
 
   release-riscv64:
-    name: sign and upload Web API packages (linux-riscv64)
+    name: upload Web API packages (linux-riscv64)
     if: inputs.release_tag != '' && (inputs.arch == 'all' || inputs.arch == 'riscv64')
     needs: native-riscv64
     uses: ./.github/workflows/upload-sign.yml
@@ -451,10 +451,9 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: v2rayN.WebAPI-linux-riscv64
       file_pattern: 'v2rayN-linux-riscv64-WebAPI*.zip'
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }
 
   release-loong64:
-    name: sign and upload Web API packages (linux-loongarch64)
+    name: upload Web API packages (linux-loongarch64)
     if: inputs.release_tag != '' && (inputs.arch == 'all' || inputs.arch == 'loong64')
     needs: native-loong64
     uses: ./.github/workflows/upload-sign.yml
@@ -462,4 +461,3 @@ jobs:
       release_tag: ${{ inputs.release_tag }}
       artifact_name: v2rayN.WebAPI-linux-loongarch64
       file_pattern: 'v2rayN-linux-loong64-WebAPI*.zip'
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }

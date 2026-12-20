@@ -210,9 +210,8 @@ executable assumptions.
 `release-WebAPI.yml`; the WebAPI packages ride the same `upload-sign.yml` path and land in the same
 release as the desktop assets. `release-WebAPI.yml` can also be dispatched directly with a
 `release_tag` (`x.y.z`) to call `build-WebAPI.yml`, assemble and validate the Linux and Windows
-WebAPI assets, then sign and upload them through the existing `upload-sign.yml` workflow. Signing
-uses the repository GPG key, so a fork that runs this flow publishes with its own
-`GPG_PRIVATE_KEY` secret. `build-WebAPI.yml` can also be dispatched with a tag for package-only
+WebAPI assets, then upload them through the existing `upload-sign.yml` workflow.
+`build-WebAPI.yml` can also be dispatched with a tag for package-only
 verification. Web release orchestration and artifact names are RID-based, separately from
 containers and Desktop workflows. Windows x64/ARM64 have full-install and app-only update ZIPs;
 Windows containers are not built.
